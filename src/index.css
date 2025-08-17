@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Hanken Grotesk', Arial, sans-serif;
+  background-color: #262626;
+  color: #d9d9d9;
+  padding: 20px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * {
+  margin-block: 0;
+}
+
+.stack > * + * {
+  margin-block-start: var(--space, 2rem);
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 600px;
+}
+
+/* Header */
+
+.header {
+  color: #f9f4da;
+  text-align: center;
+  max-width: 320px;
+}
+
+.header__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.header__text {
+  color: #8e8e8e;
+  font-size: 0.875rem;
+}
+
+/* Status */
+
+.status {
+  visibility: hidden;
+  border-radius: 0.25rem;
+  text-align: center;
+  max-width: 320px;
+  padding: 0.5rem 1rem;
+}
+
+.status {
+  &.status-right {
+    visibility: visible;
+    background-color: #10a95b;
+  }
+  &.status-wrong {
+    visibility: visible;
+    background-color: #7a5ea7;
+  }
+  &.status-win {
+    visibility: visible;
+    background-color: #10a95b;
+  }
+  &.status-lose {
+    visibility: visible;
+    background-color: #ba2a2a;
+  }
+}
+
+.status__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+/* Tech Chips */
+
+.tech-chips {
+  max-width: 320px;
+}
+
+.tech-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tech-chips__list-item {
+  position: relative;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  &.lost::before {
+    content: '💀';
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: 0.85rem;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Letters */
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 320px;
+  margin-bottom: 2rem;
+}
+
+.letter {
+  height: 2.5rem;
+  width: 2.5rem;
+  background-color: #323232;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  border-bottom: 1px solid #f9f4da;
+}
+
+.letter--lost {
+  color: #ba2a2a;
+}
+
+/* Keyboard */
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 500px;
+}
+
+.keyboard__btn {
+  font-size: inherit;
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #d7d7d7;
+  background-color: #fcba29;
+  &:hover {
+    cursor: pointer;
+  }
+  &.keyboard__btn-right {
+    background-color: #10a95b;
+  }
+  &.keyboard__btn-wrong {
+    background-color: #ec5d49;
+  }
+}
+
+/* New Game Button */
+
+.new-game-btn {
+  background-color: #11b5e5;
+  color: #1e1e1e;
+  border: 1px solid #d7d7d7;
+  border-radius: 0.25rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
